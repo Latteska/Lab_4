@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fffaf5;
+    color: #2d3e2b;
+    line-height: 1.5;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 248, 235, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 3px solid #f3c3a0;
+    padding: 1rem 2rem;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.navbar a {
+    margin: 0 1.5rem;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #b45f2b;
+    transition: 0.2s;
+    display: inline-block;
+}
+
+.navbar a:hover {
+    color: #e6893a;
+    transform: translateY(-2px);
+    text-decoration: underline;
+}
+
+section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    border-bottom: 1px solid #ffe0c4;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+}
+
+
+h1 {
+    font-size: 2.5rem;
+    color: #cb7b3c;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    color: #8b5a2b;
+    border-left: 6px solid #f3b979;
+    padding-left: 1rem;
+    margin: 1.5rem 0 1rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: #a56b2f;
+    margin-top: 1rem;
+}
+
+p {
+    margin: 1rem 0;
+    line-height: 1.6;
+}
+
+hr {
+    border: 1px solid #ffd8b5;
+    margin: 1.5rem 0;
+}
+
+table {
+    border-collapse: collapse;
+    width: 85%;
+    margin: 1.5rem auto;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+th, td {
+    border: 2px solid #f7cfaa;
+    padding: 12px 15px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #ffe5cd;
+    color: #6b3e1c;
+    font-weight: bold;
+    font-size: 1.05rem;
+}
+
+caption {
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #b45f2b;
+    text-align: center;
+}
+
+ul, ol {
+    background: #fffef7;
+    padding: 1rem 1.5rem 1rem 2.5rem;
+    border-radius: 20px;
+    margin: 1rem 0;
+    line-height: 1.7;
+}
+
+li {
+    margin: 0.5rem 0;
+}
+
+.flower-emoji-big {
+    text-align: center;
+    font-size: 4rem;
+    margin: 1rem 0;
+}
+
+.fact-box {
+    background: #fef3e8;
+    padding: 1rem 1.5rem;
+    border-radius: 30px;
+    margin: 1rem 0;
+}
+
+footer {
+    background: #f7e8d9;
+    text-align: center;
+    padding: 1.5rem;
+    color: #7a5a3a;
+    border-top: 2px solid #f3c6a0;
+    font-size: 0.9rem;
+}
+
+/* === FLEXBOX === */
+/*Добавлен transition и transform для плавной анимации карточек*/
+.flex-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+.card {
+    flex: 1 1 250px;
+    max-width: 280px;
+    background: white;
+    border-radius: 2rem;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);  
+} 
+.card:hover {
+    transform: translateY(-8px) scale(1.02) rotate(0.5deg);
+    background: #fff6ea;
+    box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+}
+.card .emoji {
+    font-size: 3.5rem;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+.card:hover .emoji {
+    transform: scale(1.1);
+}
+.card h3 {
+    color: #c27e3a;
+    margin: 0.5rem 0;
+}
+
+
+/* === GRID === */
+/*добавлена плавная анимация элементов сетки*/
+.grid-advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+.grid-item {
+    transition: all 0.25s ease;
+}
+.grid-item:hover {
+    transform: translateY(-6px) scale(1.01);
+    background: #ffffff;
+    border-bottom-color: #e09d32;
+}
+.grid-item .emoji {
+    font-size: 3rem;
+    transition: transform 0.2s;
+}
+.grid-item:hover .emoji {
+    transform: scale(1.15) rotate(3deg);
+}
+.grid-item h4 {
+    font-size: 1.5rem;
+    color: #a55e28;
+    margin: 0.8rem 0;
+}
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #e3d2b5;
+}
+
+/* ===== АДАПТИВНЫЕ СТИЛИ (медиазапрос) ===== */
+@media (max-width: 768px) {
+    .card {
+        width: 90%;           
+        padding: 1rem;        
+        font-size: 0.9rem;    
+    }
+    .grid-item {
+        margin: 0.5rem;       
+        border-radius: 1rem;  
+        text-align: center;   
+    }
+    .navbar {
+        flex-direction: column; 
+        gap: 0.5rem;           
+        padding: 0.5rem;       
+    }
+}
+
+@media (max-width: 480px) {
+    h2 {
+        font-size: 1.8rem;
+    }
+    .card, .grid-item {
+    max-width: 100%;
+    }
+}
